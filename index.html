@@ -14,7 +14,6 @@
     <p>عهدنا لك بالتميز</p>
 </header>
 
-
 <section id="home">
     <h2>مرحبا بكِ في مركز ميثاق</h2>
     <p>جمالك مسؤوليتنا</p>
@@ -35,31 +34,48 @@
     <h2>احجزي لحظة تألقك</h2>
 
     <form id="bookingForm">
-        <input type="text" placeholder="الاسم بالكامل">
-        <input type="tel" placeholder="رقم الواتساب">
+        <input type="text" id="name" placeholder="الاسم بالكامل" required>
+        <input type="tel" id="phone" placeholder="رقم الواتساب" required>
 
-        <select>
-            <option>اختاري الخدمة</option>
+        <select id="service" required>
+            <option value="">اختاري الخدمة</option>
             <option>مكياج</option>
             <option>شعر</option>
             <option>عناية كاملة</option>
             <option>أضافر</option>
         </select>
 
-        <input type="date">
-        <input type="time">
+        <input type="date" id="date" required>
+        <input type="time" id="time" required>
 
         <button type="submit">تأكيد الحجز</button>
     </form>
 
-    
-    <a href="https://wa.me/
-    9647848493004?text=مرحبا اريد حجز" target="_blank"
-       style="display:inline-block;margin-top:15px;background:#25D366;color:white;padding:10px 20px;text-decoration:none;border-radius:10px;">
-        تأكيد عبر واتساب
-    </a>
-
 </section>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let service = document.getElementById("service").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+
+    let message = 
+`مرحبا، اريد حجز:
+الاسم: ${name}
+الرقم: ${phone}
+الخدمة: ${service}
+التاريخ: ${date}
+الوقت: ${time}`;
+
+    let url = "https://wa.me/9647848493004?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+});
+</script>
 
 </body>
 </html>
